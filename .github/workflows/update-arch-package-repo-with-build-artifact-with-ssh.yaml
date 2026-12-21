@@ -187,8 +187,10 @@ jobs:
             IdentitiesOnly yes
           EOF
 
-      - name: Setup tmate session
-        uses: mxschmitt/action-tmate@v3
+      - name: Setup upterm session
+        uses: owenthereal/action-upterm@v2
+        with:
+          limit-access-to-actor: true
 
       - name: Sync package files to repo host
         env:
