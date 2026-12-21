@@ -5,6 +5,11 @@ on:
         description: Pattern matching the name of the build artifact to add to the package repo
         required: true
         type: string
+      DEBUG_ENABLED:
+        description: Run an upterm debugging shell
+        type: boolean
+        required: false
+        default: 'false'
       PKGBUILD_TEMPLATE:
         description: Path to the PKGBUILD template
         type: string
@@ -186,6 +191,12 @@ jobs:
             IdentityFile ~/.ssh/id_archrepo
             IdentitiesOnly yes
           EOF
+
+      - name: Setup upterm session
+        uses: owenthereal/action-upterm@v2
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.DEBUG_ENABLED }}
+        with:
+          limit-access-to-actor: true
 
       - name: Sync package files to repo host
         env:
