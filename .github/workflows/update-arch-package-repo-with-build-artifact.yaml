@@ -9,7 +9,7 @@ on:
         description: Run an upterm debugging shell
         type: boolean
         required: false
-        default: 'false'
+        default: false
       PKGBUILD_TEMPLATE:
         description: Path to the PKGBUILD template
         type: string
